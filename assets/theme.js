@@ -20,3 +20,15 @@
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
 })();
+
+// Tracklist (+) buttons: show or hide a song's other platforms in the row below.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.pl-more');
+  if (!b) return;
+  var panel = document.getElementById(b.getAttribute('aria-controls'));
+  if (!panel) return;
+  var open = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', open ? 'false' : 'true');
+  b.setAttribute('aria-label', (open ? 'More' : 'Fewer') + b.getAttribute('aria-label').replace(/^(More|Fewer)/, ''));
+  panel.hidden = open;
+});

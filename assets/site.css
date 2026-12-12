@@ -72,12 +72,15 @@ h2 { font-size: 30px; margin: 0 0 18px; }
 }
 
 /* Listen buttons */
-.listen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px;
+.listen { display: flex; flex-direction: column; gap: 18px; }
+.listen .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.listen .grp-listen .btn-main { flex: 0 1 250px; }
+.listen .br { flex-basis: 100%; height: 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px;
   border: 1px solid var(--line); text-decoration: none; font-size: 14px; background: transparent; color: var(--text); }
 .btn:hover { border-color: var(--gold); color: var(--gold); }
 .btn-main { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 600; font-size: 15px;
-  padding: 10px 22px; min-height: 46px; flex-basis: 100%; justify-content: center; max-width: 280px; }
+  padding: 10px 22px; min-height: 48px; flex: 0 1 250px; justify-content: center; }
 .btn-main:hover { color: var(--on-gold); text-decoration: underline; }
 .more { position: relative; }
 .more summary { list-style: none; cursor: pointer; }
@@ -97,11 +100,43 @@ h2 { font-size: 30px; margin: 0 0 18px; }
 @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 
 .about p { max-width: 60ch; font-size: 18px; }
-.tracks { list-style: none; margin: 0; padding: 0; max-width: 640px; }
-.tracks li { display: flex; gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tracks { list-style: none; margin: 0; padding: 0; }
+.tracks li, .tracks-head { display: grid; grid-template-columns: 2em minmax(0, 1.3fr) minmax(250px, 1fr) minmax(110px, .6fr) minmax(8em, .5fr); gap: 8px 14px; align-items: center; }
+.tracks li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tracks-head { padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.tracks-head span:first-child { grid-column: 3; }
+.tracks-head span:last-child { grid-column: 4; }
+.tracks-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+.vid { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px 0 10px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; justify-self: start; }
+.vid:hover, .vid:focus-visible { border-color: var(--gold); }
+.vid .ic { width: 22px; height: 22px; }
 .tracks .n { color: var(--gold); width: 1.6em; font-family: var(--serif); font-weight: 600; }
-.tracks a { text-decoration: none; flex: 1; }
-.tracks .go { color: var(--gold); font-size: 14px; }
+.tracks a { text-decoration: none; }
+.tracks .tt { font-size: 17px; }
+.tracks .tt:hover { color: var(--gold); }
+.icos { display: inline-flex; gap: 6px; }
+.ico { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); }
+.ico:hover, .ico:focus-visible { border-color: var(--gold); }
+.ico .ic { width: 18px; height: 18px; }
+.pl-more { display: none; background: transparent; color: var(--muted); cursor: pointer; padding: 0; font: inherit; }
+.js .pl-more { display: inline-grid; }
+.pl-more:hover, .pl-more[aria-expanded="true"] { color: var(--gold); border-color: var(--gold); }
+.pl-more .ic-plus { transition: transform .15s ease; }
+.pl-more[aria-expanded="true"] .ic-plus { transform: rotate(45deg); }
+.pl-extra { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 2px; }
+.pl-extra[hidden] { display: none; }
+.btn-sm { min-height: 34px; padding: 4px 12px 4px 8px; font-size: 13px; gap: 6px; }
+.btn-sm .ic { width: 18px; height: 18px; }
+.tracks .go { color: var(--gold); font-size: 14px; justify-self: end; text-align: right; }
+@media (max-width: 640px) {
+  .tracks-head { display: none; }
+  .tracks li { grid-template-columns: 1.6em auto 1fr auto; grid-template-areas: "n tt tt go" ". icos vid vid"; }
+  .tracks .n { grid-area: n; } .tracks .tt { grid-area: tt; } .tracks .go { grid-area: go; }
+  .icos { grid-area: icos; } .vid, .vid-none { grid-area: vid; }
+  .tracks li { grid-template-areas: "n tt tt go" ". icos icos icos" ". vid vid vid" ". ex ex ex"; }
+  .vid-none { display: none; }
+  .pl-extra { grid-area: ex; }
+}
 .lyrics .text { white-space: pre-line; font-family: var(--serif); font-size: 21px; line-height: 1.55; margin: 0; max-width: 40ch; }
 .credits { color: var(--muted); font-size: 14px; margin-top: 28px; }
 
@@ -121,3 +156,28 @@ h2 { font-size: 30px; margin: 0 0 18px; }
 .notfound { padding-block: 90px; text-align: center; }
 h1 a { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Watch on YouTube: same size as the main listen button, next to it */
+.btn-watch { flex: 0 1 250px; justify-content: center; min-height: 48px; padding: 10px 22px; font-weight: 600; font-size: 15px;
+  border: 1.5px solid var(--text); }
+.btn-watch:hover { border-color: var(--gold); color: var(--text); text-decoration: underline; }
+.listen .grp { display: flex; flex-direction: column; gap: 8px; }
+.lab { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 560px) { .listen .btn-main, .listen .btn-watch { flex: 1 1 100%; } }
+
+/* Platform icons: brand colours on chips, one colour on the gold button */
+.ic { flex: none; width: 20px; height: 20px; }
+.ic-spotify .f { fill: #1DB954; } .ic-spotify .k { stroke: #000; }
+.ic-apple .f { fill: #FA2D48; } .ic-apple .k { fill: #fff; }
+.ic-youtubeMusic .f { fill: #FF0000; } .ic-youtubeMusic .k { fill: #fff; } .ic-youtubeMusic .k-line { stroke: #fff; }
+.ic-youtube .f { fill: #FF0000; } .ic-youtube .k { fill: #fff; }
+.ic-amazon .f { fill: #25D1DA; } .ic-amazon .k { fill: #0a0a0a; } .ic-amazon .k-line { stroke: #0a0a0a; }
+.ic-deezer .f { fill: #A238FF; }
+.ic-soundcloud .f { fill: #FF5500; }
+.ic-audiomack .f { fill: #FFA200; }
+.ic-tidal .f { fill: currentColor; }
+.ic-songlink .k-line { stroke: currentColor; }
+.btn-main .ic .f { fill: var(--on-gold); }
+.btn-main .ic .k { fill: var(--gold); }
+.btn-main .ic-spotify .k { fill: none; stroke: var(--gold); }
+.btn-main .ic .k-line { stroke: var(--gold); }
